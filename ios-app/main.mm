@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -29,7 +30,7 @@ std::vector<std::string> g_shader_store_seeding;
 class NfsmwApp final : public rex::app::TitleApp {
  public:
   NfsmwApp() : TitleApp("nfsmw", kPPCImageConfig) {
-    nfsmw::PreferSynchronousShaderCompilation();
+    nfsmw::ConfigureShaders(background_shaders::Enabled(nfsmw::kBackgroundByDefault));
   }
 
  protected:
